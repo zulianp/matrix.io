@@ -10,17 +10,17 @@
 extern "C" {
 #endif
 
-#define MPI_CATCH_ERROR(err)                                 \
-    {                                                        \
-        if (err != MPI_SUCCESS) {                            \
-            char string_buff[4096];                          \
-            int resultlen = 4096;                            \
-            MPI_Error_string(err, string_buff, &resultlen);  \
-            fprintf(stderr, "MPI error: %s\n", string_buff); \
-            fflush(stderr);                                   \
-            assert(0);                                       \
-            MPI_Abort(MPI_COMM_WORLD, -1);                   \
-        }                                                    \
+#define MPI_CATCH_ERROR(err)                                           \
+    {                                                                  \
+        const int matrixio_mpi_err_ = (err);                           \
+        if (matrixio_mpi_err_ != MPI_SUCCESS) {                        \
+            char string_buff[4096];                                    \
+            int resultlen = 4096;                                      \
+            MPI_Error_string(matrixio_mpi_err_, string_buff, &resultlen); \
+            fprintf(stderr, "MPI error: %s\n", string_buff);           \
+            fflush(stderr);                                            \
+            MPI_Abort(MPI_COMM_WORLD, -1);                             \
+        }                                                              \
     }
 
 #define MATRIXIO_READ_ENV(name, conversion) \
